@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Dinas Pendidikan Prov. Jawa Timur</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./dist/css/style.css">
+    <style>
+        body::before {
+            background: url('asgam/symbol-map-province-jawa-timur-indonesia-600nw-2529993519-removebg-preview.png') no-repeat left bottom / contain;
+        }
+    </style>
+</head>
+
+<body class="d-flex overflow-x-hidden flex-column min-vh-100">
+
+    <nav class="navbar bg-body-tertiary fixed-top shadow-md">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg" alt="Logo" width="30"
+                    height="24" class="d-inline-block align-text-center">
+                Asamurat
+            </a>
+            <div class="d-flex gap-2 align-items-center">
+                <!-- login -->
+                <a href="welcome.html" class="btn btn-sm px-3 fw-semibold shadow-sm hover-lift">
+                    <i class="bi bi-binoculars pe-2"></i>Home
+                </a>
+                <!-- end-login -->
+
+                <!-- dropdown -->
+                <div class="dropdown">
+                    <button id="bd-theme" class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="bi bi-sun-fill theme-icon-active" data-theme-icon-active="bi-sun-fill"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center" type="button"
+                                data-bs-theme-value="light">
+                                <i class="bi bi-sun-fill me-2" data-theme-icon="bi-sun-fill"></i>
+                                Light
+                            </button>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center" type="button"
+                                data-bs-theme-value="dark">
+                                <i class="bi bi-moon-stars-fill me-2" data-theme-icon="bi-moon-stars-fill"></i>
+                                Dark
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center" type="button"
+                                data-bs-theme-value="auto">
+                                <i class="bi bi-circle-half me-2" data-theme-icon="bi-circle-half"></i>
+                                Auto
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <!-- end-dropdown -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container min-vh-100 d-flex align-items-center justify-content-center p-2 opacity-75 flex-grow-1">
+        <div class="login-split shadow-lg">
+
+            <div class="form-section d-none d-md-block d-flex p-4  flex-column text-center align-content-center">
+                <img class="mb-3" src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg" width="48"
+                    height="40" class="mb-4">
+                <h1 class="display-5 fw-bold text-body-emphasis">Login Web Arsip dan Surat</h1>
+                <p class="fs-4 text-primary fw-semibold">Dinas Pendidikan Prov. Jawa Timur</p>
+                <p class="text-muted">Kelola administrasi persuratan dan arsip digital dalam satu platform terintegrasi.
+                </p>
+            </div>
+
+            <div class="form-section align-content-center d-flex flex-column justify-content-center p-4">
+                <div class="text-center d-md-none mb-4">
+                    <h2 class="h4 fw-bold">Login</h2>
+                </div>
+
+                <form id="loginForm">
+                    <div id="step-username">
+                        <h2 class="h1 mb-5 d-none d-md-block text-center">Sign in</h2>
+                        <p class="text-muted ps-2">Gunakan Akun Anda</p>
+
+                        <div class="form-floating mb-1">
+                            <input type="email" class="form-control rounded-3" id="email" placeholder="name@example.com"
+                                required>
+                            <label for="email">Email atau ponsel</label>
+                        </div>
+
+                        <div class=" text-end pe-2">
+                            <a href="#" class="text-decoration-none small">Lupa email?</a>
+                        </div>
+
+                        <div class="d-flex justify-content-center align-items-center mt-3">
+                            <button type="button" class="btn btn-primary px-4 fw-bold" id="btn-next">
+                                <i class="bi bi-key p-2"></i>Password</button>
+                        </div>
+                    </div>
+
+                    <div id="step-password" style="display: none;">
+                        <h2 class="h2 mb-4 text-center">Selamat Datang</h2>
+                        <div class="d-flex align-items-center border rounded-pill px-3 py-2 mb-4 bg-light-subtle">
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span id="display-email" class="small text-truncate flex-grow-1"></span>
+                            <button type="button" class="btn btn-sm text-primary fw-bold p-0"
+                                id="btn-back">Ubah</button>
+                        </div>
+
+
+
+                        <div class="form-floating mb-1">
+                            <input type="password" class="form-control rounded-3" id="password" placeholder="Password"
+                                required>
+                            <label for="password">Masukkan sandi Anda</label>
+                        </div>
+
+                        <div class="form-check mb-3 ms-2">
+                            <input class="form-check-input" type="checkbox" id="show-pass">
+                            <label class="form-check-label small" for="show-pass">Tampilkan sandi</label>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-5">
+                            <a href="#" class="text-decoration-none fw-bold">Lupa sandi?</a>
+                            <button type="submit" class="btn btn-primary px-5 fw-bold ">Login</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center bg-body-tertiary text-body-secondary py-3 fixed-bottom shadow-lg">
+        <small>&copy; 2025 E-Arsip Management System - Jawa Timur</small>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dist/js/bootstrap.darkmode.js"></script>
+    <script>
+        // --- Dark Mode Logic ---
+
+
+        // --- Step Logic ---
+        const btnNext = document.getElementById('btn-next');
+        const btnBack = document.getElementById('btn-back');
+        const stepUser = document.getElementById('step-username');
+        const stepPass = document.getElementById('step-password');
+        const emailInput = document.getElementById('email');
+        const displayEmail = document.getElementById('display-email');
+
+        btnNext.addEventListener('click', () => {
+            if (emailInput.checkValidity()) {
+                displayEmail.textContent = emailInput.value;
+                stepUser.style.display = 'none';
+                stepPass.style.display = 'block';
+            } else {
+                emailInput.classList.add('is-invalid');
+            }
+        });
+
+        btnBack.addEventListener('click', () => {
+            stepPass.style.display = 'none';
+            stepUser.style.display = 'block';
+        });
+
+        document.getElementById('show-pass').addEventListener('change', function () {
+            document.getElementById('password').type = this.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+/* ==================================================
+   ROOT & GLOBAL
+================================================== */
+:root {
+
+    --bg-image: url('../images/symbol-map-province-jawa-timur-indonesia-600nw-2529993519-removebg-preview.png');
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bs-body-bg);
+    position: relative;
+}
+
+
+
+/* Background peta (glass friendly) */
+body::before {
+    content: "";
+    position: fixed;
+    bottom: 15%;
+    left: 0;
+    width: 60%;
+    height: 60%;
+    background: var(--bg-image) no-repeat left bottom / contain;
+    opacity: 0.12;
+    z-index: -1;
+    pointer-events: none;
+}
+
+ .list-group-item-action.active {
+      background-color: var(--bs-primary-bg-subtle) !important;
+      color: var(--bs-primary-text-emphasis) !important;
+      font-weight: 600;
+      border-left: 4px solid var(--bs-primary);
+    }
+
+
+/* Dark mode handling */
+[data-bs-theme="dark"] body::before {
+    filter: invert(1) brightness(0.85);
+    opacity: 0.08;
+}
+
+/* ==================================================
+   LAYOUT LOGIN
+================================================== */
+.main-container {
+    min-height: 100vh;
+}
+
+.login-split {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 500px;
+
+    /* Glass Effect */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+
+    overflow: hidden;
+}
+
+/* Dark mode glass tuning */
+[data-bs-theme="dark"] .login-split {
+    background: rgba(25, 25, 25, 0.55);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ==================================================
+   FORM SECTION
+================================================== */
+.form-section {
+    width: 500px;
+    min-height: 500px;
+    padding: 3rem;
+
+    background: rgba(var(--bs-body-bg-rgb), 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.form-floating>.form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: none;
+}
+
+/* ==================================================
+   TEXT & LINK
+================================================== */
+.login {
+    font-family: 'Poppins', sans-serif;
+    min-width: 350px;
+}
+
+.login .regis {
+    font-size: 12px;
+    color: var(--bs-body-color);
+    text-decoration: underline;
+}
+
+.login .form-text {
+    font-size: 10px;
+    color: var(--bs-secondary-color);
+}
+
+/* ==================================================
+   LIST / CARD (reuse friendly)
+================================================== */
+.search-card {
+    background-color: rgba(var(--bs-body-bg-rgb), 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.list-group-item {
+    background-color: rgba(var(--bs-body-bg-rgb), 0.7);
+    transition: transform 0.2s ease;
+}
+
+.list-group-item:hover {
+    transform: translateY(-2px);
+    z-index: 5;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+@media (max-width: 768px) {
+    .login-split {
+        flex-direction: column;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 2rem;
+    }
+
+    body::before {
+        width: 100%;
+        height: 80%;
+        bottom: 0;
+        background-size: contain;
+    }
+
+     #sidebarMenu {
+        position: sticky;
+        top: 56px;
+        height: calc(100vh - 56px);
+        overflow-y: auto;
+      }
+}
